@@ -1,0 +1,44 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/breakinblocks/pncfluidpatcher/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''
+Patches a fluid tag race condition in PneumaticCraft: Repressurized.
+
+The TPP (Thermopneumatic Processing Plant), Fluid Mixer, Refinery, and any other
+PNC machine that uses tag-based fluid inputs (e.g. forge:diesel, forge:kerosene)
+can permanently lock in a stale empty resolution if anything queries the
+ingredient before the fluid tag is bound. This mod removes the bad lazy cache
+in FluidIngredient and clears PNC's static acceptance caches on tag updates
+and datapack sync.
+'''
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="${neo_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="pneumaticcraft"
+type="required"
+versionRange="[7.0.0,)"
+ordering="AFTER"
+side="BOTH"
